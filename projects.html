@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลงาน | Supathida Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:'Prompt',sans-serif}</style></head>
+<body class="bg-yellow-50 text-stone-800" data-page="projects.html">
+<div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-12">
+<h1 class="text-3xl font-bold text-red-800">ผลงานและโครงงาน</h1>
+<div id="filters" class="flex gap-2 flex-wrap my-6"></div>
+<div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div></main>
+<div id="modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto relative">
+ <button id="mx" class="absolute top-2 right-4 text-3xl text-white drop-shadow" aria-label="ปิด">×</button>
+ <img id="mi" class="w-full aspect-video object-cover" alt=""><div class="p-6"><h2 id="mt" class="text-2xl font-bold text-red-800"></h2><p id="mc" class="text-sm text-yellow-700 font-semibold mt-1"></p><p id="md" class="mt-3 text-stone-700"></p></div></div></div>
+<div id="footer"></div><script src="js/site.js"></script><script>
+// แต่ละชิ้น: img = ลิงก์รูป (เปลี่ยนเป็น images/projectN.jpg ได้เลย)
+const P=[
+{t:'ฟิล์มชีวภาพจากเปลือกกล้วย',c:'วิชาการ',img:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80',d:'ทดลองผลิตฟิล์มย่อยสลายได้จากเปลือกกล้วย เปรียบเทียบความแข็งแรง 5 สูตร ได้รับรางวัลเหรียญทองระดับภาค'},
+{t:'แอปติดตามขยะในโรงเรียน',c:'วิชาการ',img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',d:'พัฒนาแอปบันทึกปริมาณขยะรายห้องเรียน แสดงกราฟเปรียบเทียบ ช่วยลดขยะพลาสติกลง 30% ใน 1 ภาคเรียน'},
+{t:'การศึกษาพฤติกรรมการอ่านของวัยรุ่น',c:'วิชาการ',img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80',d:'สำรวจนักเรียน 300 คน วิเคราะห์ผลด้วยสถิติเชิงพรรณนา และนำเสนอผลในงานวิชาการระดับโรงเรียน'},
+{t:'สารคดีสั้น เสียงจากชุมชน',c:'กิจกรรม/สร้างสรรค์',img:'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',d:'กำกับ ถ่ายทำ และตัดต่อสารคดีความยาว 8 นาที เล่าเรื่องร้านค้าเก่าแก่ในชุมชนรัชดา'},
+{t:'โปสเตอร์รณรงค์ลดโลกร้อน',c:'กิจกรรม/สร้างสรรค์',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',d:'ออกแบบชุดโปสเตอร์ 6 ชิ้นด้วย Canva เผยแพร่ผ่านโซเชียลของโรงเรียน มียอดเข้าถึงกว่า 10,000 ครั้ง'},
+{t:'โครงการจิตอาสาสอนน้อง',c:'กิจกรรม/สร้างสรรค์',img:'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80',d:'จัดกิจกรรมสอนภาษาอังกฤษให้นักเรียนประถม 40 คน รวม 5 ครั้ง พร้อมจัดทำสื่อการสอนเอง'}];
+const cats=['ทั้งหมด','วิชาการ','กิจกรรม/สร้างสรรค์'];
+function show(c){
+ document.getElementById('filters').innerHTML=cats.map(x=>'<button onclick="show(\''+x+'\')" class="px-4 py-2 rounded-full '+(x===c?'bg-red-700 text-white':'bg-yellow-200 text-red-800 hover:bg-yellow-300')+'">'+x+'</button>').join('');
+ document.getElementById('grid').innerHTML=P.map((p,i)=>({p,i})).filter(o=>c==='ทั้งหมด'||o.p.c===c).map(({p,i})=>'<article class="bg-white rounded-2xl overflow-hidden shadow flex flex-col"><!-- เปลี่ยนรูปผลงาน: images/project'+(i+1)+'.jpg --><img src="'+p.img+'" alt="" class="aspect-video w-full object-cover"><div class="p-4 flex-1 flex flex-col"><span class="text-xs text-yellow-700 font-semibold">'+p.c+'</span><h3 class="font-semibold text-red-700 mt-1">'+p.t+'</h3><button onclick="openM('+i+')" class="mt-auto pt-3 self-start text-red-700 font-semibold hover:underline">ดูรายละเอียด</button></div></article>').join('');
+}
+function openM(i){const p=P[i];mi.src=p.img;mt.textContent=p.t;mc.textContent=p.c;md.textContent=p.d;modal.classList.replace('hidden','flex')}
+const shut=()=>modal.classList.replace('flex','hidden');
+mx.onclick=shut;modal.onclick=e=>e.target===modal&&shut();show('ทั้งหมด');
+</script></body></html>
